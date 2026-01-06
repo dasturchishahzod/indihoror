@@ -1,0 +1,181 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background: #000;
+    color: white;
+    font-family: 'Courier New', monospace;
+}
+
+canvas {
+    display: block;
+}
+
+/* UI elementlari */
+#game-ui {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    padding: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 10;
+}
+
+#score-display, #inventory-toggle, #settings-toggle {
+    color: red;
+    font-size: 20px;
+    text-shadow: 2px 2px 5px black;
+}
+
+#inventory-toggle button, #settings-toggle button, .overlay button, .craft-btn {
+    background: #4a0000;
+    color: #ffcccc;
+    border: 1px solid #ff0000;
+    padding: 8px 15px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+    border-radius: 5px;
+}
+
+#inventory-toggle button:hover, #settings-toggle button:hover, .overlay button:hover, .craft-btn:hover {
+    background: #7a0000;
+}
+
+/* Screamer effekti */
+#screamer {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('https://i.imgur.com/vH9H6xO.jpg') center/cover no-repeat; /* Sizning maxluq rasmingiz */
+    display: none;
+    z-index: 100;
+}
+
+/* Menyu stilizatsiyasi */
+.overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 20;
+    color: white;
+    text-align: center;
+    display: none; /* Boshida yashirilgan */
+}
+
+.overlay h1, .overlay h2 {
+    color: #ff0000;
+    text-shadow: 3px 3px 7px black;
+}
+
+.overlay button {
+    margin: 10px;
+    min-width: 200px;
+}
+
+.setting-group {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 1px solid #330000;
+    border-radius: 8px;
+    background: rgba(20, 0, 0, 0.7);
+    width: 80%;
+    max-width: 500px;
+}
+
+.setting-group label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+.setting-group input[type="range"], .setting-group input[type="checkbox"] {
+    margin-left: 10px;
+}
+
+#inventory-items, #crafting-recipes {
+    margin-top: 20px;
+    padding: 10px;
+    border: 1px solid #550000;
+    border-radius: 5px;
+    width: 80%;
+    max-width: 600px;
+    min-height: 100px;
+    background: rgba(30, 0, 0, 0.8);
+    overflow-y: auto;
+}
+
+.craft-btn {
+    display: block;
+    margin: 5px auto;
+    width: 90%;
+    max-width: 250px;
+}
+
+/* Mobil boshqaruv */
+#mobile-controls {
+    position: absolute;
+    bottom: 20px;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-sizing: border-box;
+    z-index: 15;
+}
+
+.joystick {
+    width: 100px;
+    height: 100px;
+    background: rgba(255, 0, 0, 0.3);
+    border: 2px solid rgba(255, 0, 0, 0.5);
+    border-radius: 50%;
+    position: relative;
+    opacity: 0.7;
+}
+
+.joystick::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 0, 0, 0.7);
+    border-radius: 50%;
+}
+
+/* Faqat mobil qurilmalarda ko'rinadigan elementlar */
+.mobile-only {
+    display: none;
+}
+
+@media (max-width: 768px) {
+    .mobile-only {
+        display: flex; /* Mobil qurilmalarda ko'rsatiladi */
+    }
+    #game-ui {
+        font-size: 16px;
+        padding: 5px;
+    }
+    #inventory-toggle button, #settings-toggle button {
+        padding: 5px 10px;
+        font-size: 14px;
+    }
+    .overlay h1 { font-size: 1.5em; }
+    .overlay h2 { font-size: 1.2em; }
+    .overlay button { min-width: 150px; font-size: 16px; padding: 6px 10px; }
+}
